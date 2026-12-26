@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="46" viewBox="0 0 232 46" role="img" aria-label="Download for Mac">
+  <title>Download for Mac</title>
+  <rect width="232" height="46" rx="12" fill="#087565"/>
+  <g stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 12v14m-6-6 6 6 6-6M16 27v4q0 2 2 2h16q2 0 2-2v-4"/>
+  </g>
+  <text x="119" y="29" text-anchor="middle" fill="white" font-family="Arial, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-weight="bold" font-size="16">Download for Mac</text>
+  <path d="M194 10v26" stroke="#fff" stroke-opacity=".4"/>
+  <text x="213" y="28" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="bold" font-size="12">1.2</text>
+</svg>

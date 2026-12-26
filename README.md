@@ -1,52 +1,73 @@
 <p align="center">
-  <img src="docs/icon.png" width="96" alt="PineAwake">
+  <img src="docs/social-preview.png" width="540" alt="PineAwake · Keep your Mac awake.">
 </p>
-<h1 align="center">PineAwake</h1>
 <p align="center">
-  <strong>Tap the tree. Keep the vibe.</strong><br>
-  macOS 13+ · Swift &amp; AppKit · Works offline · <a href="README.zh-CN.md">简体中文</a>
+  <strong>A menu bar timer for macOS. Keep the screen on, or let it go dark while local builds run.</strong><br>
+  Swift · AppKit · Works offline · <a href="LICENSE">MIT</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+<p align="center">
+  <a href="https://github.com/eurecalulu/PineAwake/releases/download/v1.2/PineAwake-1.2-arm64.zip"><img src="docs/download-en.svg" width="232" alt="Download for Mac · PineAwake 1.2 (ZIP)"></a><br>
+  <strong>Apple Silicon · macOS 13+ · 1.4 MB</strong><br>
+  <sub>The app is not notarized by Apple. macOS may block it.</sub><br>
+  <a href="https://github.com/eurecalulu/PineAwake/releases/latest">Release notes</a> · <a href="#try-it">Build from source</a> · <a href="https://github.com/eurecalulu/PineAwake/releases/download/v1.2/SHA256SUMS.txt">SHA-256</a>
 </p>
 
 <p align="center">
-  <img src="docs/en-demo.gif" width="344" alt="Clicking the tree lights it up. Switching to Vibe Coding turns the lights violet. Clicking again stops the timer.">
+  <img src="docs/en-demo.gif" width="42%" alt="Light mode demo of starting the timer, switching modes, and stopping">
+  <img src="docs/en-coding.png" width="42%" alt="Dark mode with a violet tree and 30 minutes left in Vibe Coding mode">
 </p>
 
-Keep the screen on during a demo, or let it go dark while your local build runs. Click the menu bar tree and pick a mode and duration.
+## One timer, two modes
 
-| Mode | Display | Use it for |
+Start a **30 min** timer before a presentation. If your tests are still running when the talk ends, switch to **Vibe Coding**. The screen can go dark and the timer keeps counting down.
+
+| When you’re… | Choose | The tree |
 | --- | --- | --- |
-| [Display](docs/en-on.png) | Stays on | Presentations, logs, reading |
-| [Vibe Coding](docs/en-coding.png) | Can turn off | Local Codex tasks, long builds, test suites |
+| Presenting, reading, or watching logs | [Display](docs/en-on.png) to keep the screen on | Lights up in color |
+| Running local Codex tasks, builds, or tests | Vibe Coding to let the screen sleep while the Mac stays awake | Pulses violet |
 
-Both modes prevent idle system sleep. PineAwake doesn’t read or control AI sessions. Closing the lid, manual sleep, lost connectivity or a pending approval can still interrupt work.
+**Keep your MacBook open.** Both modes prevent idle system sleep. Closing the lid, choosing Sleep, or running low on battery can still interrupt work. PineAwake doesn’t read AI chats or handle approval prompts.
 
 ## Try it
 
-Download the source via **Code → Download ZIP** and unzip it. Open Terminal in the extracted folder. You’ll need Xcode Command Line Tools or Xcode with Swift 5.7 or later.
+**Install the app** · [Download the Apple Silicon ZIP](https://github.com/eurecalulu/PineAwake/releases/download/v1.2/PineAwake-1.2-arm64.zip), unzip it, and drag PineAwake into Applications. Open it and look for the tree in the menu bar. It has no Dock icon. This build is ad hoc signed and has not been notarized by Apple.
+
+**Build from source** · If macOS blocks the download or you prefer a local build, install Xcode or the Xcode Command Line Tools with Swift 5.7 or later. No third-party packages are required.
 
 ```sh
+git clone https://github.com/eurecalulu/PineAwake.git
+cd PineAwake
 bash build.sh
 open build/PineAwake.app
 ```
 
-To keep it, quit PineAwake and drag `build/PineAwake.app` into Applications. The script builds and signs a local app for your Mac. There are no third-party packages to install.
+## Using the tree
 
-## Light up the tree
+- **Click the tree in the panel** to start your last duration or stop early. Right-click or Control-click the menu bar icon for the same shortcut. The first session defaults to one hour.
+- **Pick a duration** to start or restart the timer. Choose 15 or 30 minutes, 1, 2 or 8 hours, or **No limit**. For a custom timer, enter 1–10,080 whole minutes and press Return.
+- **Amber lights** signal the last minute. When time runs out or you quit, PineAwake releases its request. Your settings and other apps determine when the screen actually sleeps.
+- **Change language** at the bottom left. Choose System, 简体中文, or English without interrupting the timer.
 
-- Click the tree in the panel to start your last duration or stop early. Right-click or Control-click the menu bar tree for the same shortcut. The first session defaults to one hour.
-- Pick 15 or 30 minutes, 1, 2 or 8 hours, or **No limit** to start immediately. For a custom timer, enter 1–10,080 whole minutes and press Return. A new duration restarts the timer. Switching modes preserves time left.
-- Multicolor lights mean Display, pulsing violet means Vibe Coding, and amber signals the last minute. Closing the panel pauses animations and keeps the timer running. **Quit** releases the sleep request.
+## PineAwake or caffeinate?
 
-**Language** — Choose System, 简体中文, or English at the bottom left. System uses the first supported language in your macOS preferences and falls back to English. You can change languages mid-timer.
+| Goal | PineAwake | macOS Terminal |
+| --- | --- | --- |
+| Keep the screen on for 30 minutes | Display → 30 min | `caffeinate -d -t 1800` |
+| Let the screen turn off but prevent idle system sleep for 30 minutes | Vibe Coding → 30 min | `caffeinate -i -t 1800` |
+| Stay awake until a specific command exits | Stop manually or set a timer | `caffeinate -i make` |
 
-## How it works
+Use the tree for a visible countdown and mid-session mode changes. Use `caffeinate` when the command itself should determine the end time. Run `man caffeinate` for details.
 
-PineAwake asks macOS to prevent idle display or system sleep through IOKit. Timed sessions include a system timeout. The countdown only redraws while the panel is open. The app runs in the menu bar, makes no network requests, and stores preferences on your Mac.
+## Privacy and feedback
 
-When the timer ends, normal sleep rules resume. The display may stay on if another app needs it. Closing the lid or putting your Mac to sleep manually still works. Keeping a display on uses more battery.
+PineAwake uses IOKit, makes no network requests, and stores preferences on your Mac. Animations pause when the panel closes. The timer keeps running.
+
+[Report a bug or suggest a feature](https://github.com/eurecalulu/PineAwake/issues/new). For unexpected sleep, include your Mac model, macOS version, mode, and power source.
 
 ## Development
 
 Run `bash test.sh` in a logged-in Mac desktop session. It briefly keeps the display awake, checks power assertions with `pmset`, tests language changes during a timer, and writes panel previews to `build/`. Run `bash test.sh --demo` to generate the bilingual GIF previews.
 
 [Power management](Power.swift) · [Menu bar and timer](App.swift) · [Panel](Panel.swift) · [Language](Language.swift) · [Animations](TreeButton.swift) · [Tree artwork](Winter.swift)
+
+[MIT License](LICENSE) · © 2026 eurecalulu
