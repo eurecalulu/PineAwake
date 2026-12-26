@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/eurecalulu/PineAwake/releases/download/v1.2/PineAwake-1.2-arm64.zip"><img src="docs/download-en.svg" width="232" alt="Download for Mac · PineAwake 1.2 (ZIP)"></a><br>
   <strong>Apple Silicon · macOS 13+ · 1.4 MB</strong><br>
-  <sub>The app is not notarized by Apple. macOS may block it.</sub><br>
+  <sub>The app is not notarized by Apple. macOS may block it. <a href="https://support.apple.com/en-us/102445">Trouble opening it?</a></sub><br>
   <a href="https://github.com/eurecalulu/PineAwake/releases/latest">Release notes</a> · <a href="#try-it">Build from source</a> · <a href="https://github.com/eurecalulu/PineAwake/releases/download/v1.2/SHA256SUMS.txt">SHA-256</a>
 </p>
 
@@ -31,6 +31,8 @@ Start a **30 min** timer before a presentation. If your tests are still running 
 ## Try it
 
 **Install the app** · [Download the Apple Silicon ZIP](https://github.com/eurecalulu/PineAwake/releases/download/v1.2/PineAwake-1.2-arm64.zip), unzip it, and drag PineAwake into Applications. Open it and look for the tree in the menu bar. It has no Dock icon. This build is ad hoc signed and has not been notarized by Apple.
+
+**Blocked on first launch?** If macOS can’t verify the developer, follow [Apple’s instructions](https://support.apple.com/en-us/102445) only if you trust the source and have verified the download. After trying to open PineAwake, check System Settings → Privacy & Security for **Open Anyway** for this app. Stop if macOS says the app is damaged or will harm your computer.
 
 **Build from source** · If macOS blocks the download or you prefer a local build, install Xcode or the Xcode Command Line Tools with Swift 5.7 or later. No third-party packages are required.
 

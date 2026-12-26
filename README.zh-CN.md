@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/eurecalulu/PineAwake/releases/download/v1.2/PineAwake-1.2-arm64.zip"><img src="docs/download-zh.svg" width="232" alt="下载 Mac 版 · PineAwake 1.2 (ZIP)"></a><br>
   <strong>Apple Silicon · macOS 13+ · 1.4 MB</strong><br>
-  <sub>安装包未经 Apple 公证，macOS 可能阻止打开。</sub><br>
+  <sub>安装包未经 Apple 公证，macOS 可能阻止打开。 <a href="https://support.apple.com/zh-cn/102445">首次打开遇到提示？</a></sub><br>
   <a href="https://github.com/eurecalulu/PineAwake/releases/latest">发布说明</a> · <a href="#在自己的-mac-上运行">从源码编译</a> · <a href="https://github.com/eurecalulu/PineAwake/releases/download/v1.2/SHA256SUMS.txt">SHA-256</a>
 </p>
 
@@ -31,6 +31,8 @@
 ## 在自己的 Mac 上运行
 
 **安装现成版本** · [下载 Apple Silicon 版 ZIP](https://github.com/eurecalulu/PineAwake/releases/download/v1.2/PineAwake-1.2-arm64.zip)，解压后将应用拖到「应用程序」。打开后在菜单栏找到小树，Dock 中不会显示图标。此版本使用本地临时签名，未经 Apple 公证。
+
+**首次打开被拦截？** 如果提示无法验证开发者，只有在确认下载来源可信、文件未被篡改时，才考虑按 [Apple 的说明](https://support.apple.com/zh-cn/102445)操作。先尝试打开一次，再到「系统设置」→「隐私与安全性」查看是否有针对 PineAwake 的「仍要打开」选项。若提示应用已损坏或会损害电脑，请停止安装。
 
 **从源码编译** · 如果系统阻止打开下载包，或你想自己构建，请先安装带 Swift 5.7 或更高版本的 Xcode 或 Xcode 命令行工具。下面的命令会在本机编译并启动应用，无需安装第三方依赖。
 
